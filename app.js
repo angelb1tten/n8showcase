@@ -175,14 +175,4 @@
     else if (e.key === "Escape") !menu.hidden ? closeMenu() : current >= 0 && closeViewer();
   });
 
-  /* ---------- Grass along the bottom ---------- */
-  const grass = $("grass");
-  const greens = ["#3f7d1f", "#4f9426", "#5ea52a", "#6fb534", "#357018", "#86c447"];
-  let svg = "";
-  for (let i = 0; i < 520; i++) {
-    const x = Math.random() * 1200, h = 50 + Math.random() * 110, w = 3 + Math.random() * 5;
-    const bend = (Math.random() - 0.5) * 40;
-    svg += `<path d="M${x - w} 160 Q${x + bend / 2} ${160 - h / 2} ${x + bend} ${160 - h} Q${x + bend / 2 + 1} ${160 - h / 2} ${x + w} 160Z" fill="${greens[i % greens.length]}"/>`;
-  }
-  grass.innerHTML = svg;
 })();
