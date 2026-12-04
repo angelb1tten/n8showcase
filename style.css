@@ -88,24 +88,93 @@ main {
   gap: 3.6cqw 3.4cqw;
   padding: 0 4.6cqw 0 6.6cqw; /* left padding clears the status icons */
 }
+.track.enter .page { animation: levelIn .3s ease; }
+@keyframes levelIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+
+/* A tile is a button holding 1–3 stacked "cards" (c0 is on top) */
 .thumb {
   position: relative;
   aspect-ratio: 1;
+  padding: 0; border: 0; background: none;
+  cursor: pointer;
+  outline: none;
+}
+.card {
+  position: absolute; inset: 0;
   border: .3cqw solid #fff;
   background: #dcdcdc;
   box-shadow: 0 .3cqw .9cqw rgba(0,0,0,.45);
-  cursor: pointer; padding: 0; overflow: hidden;
-  transition: transform .15s ease, box-shadow .15s ease;
+  overflow: hidden;
+  transform-origin: 50% 60%;
+  transition: transform .28s cubic-bezier(.3,1.4,.5,1), box-shadow .2s ease;
 }
-.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.thumb:hover, .thumb:focus-visible {
+.card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.c1 { background: #d2d2d2; }
+.c2 { background: #c8c8c8; }
+
+/* Single photo: lift a little */
+.thumb[data-stack="1"]:not(.empty):is(:hover, :focus-visible) .c0 {
   transform: scale(1.06);
   box-shadow: 0 0 0 .25cqw #7fd13b, 0 .5cqw 1.4cqw rgba(0,0,0,.5);
-  outline: none;
 }
+
+/* Album of 2: top card tips out down-left */
+.thumb[data-stack="2"]:is(:hover, :focus-visible) .c0 {
+  transform: translate(-12%, 12%) rotate(-11deg);
+  box-shadow: 0 .6cqw 1.6cqw rgba(0,0,0,.55);
+}
+
+/* Album of 3+: cards fan out */
+.thumb[data-stack="3"]:is(:hover, :focus-visible) .c1 {
+  transform: translate(-5%, 5%) rotate(-6deg);
+}
+.thumb[data-stack="3"]:is(:hover, :focus-visible) .c0 {
+  transform: translate(-13%, 13%) rotate(-14deg);
+  box-shadow: 0 .6cqw 1.6cqw rgba(0,0,0,.55);
+}
+
+/* Photo count + album name, shown on hover */
+.badge, .label {
+  position: absolute; z-index: 2; pointer-events: none;
+  opacity: 0; transition: opacity .2s;
+  font-family: "Nokia Pure Headline", sans-serif;
+  color: #fff;
+}
+.badge {
+  top: -.8cqw; right: -.8cqw;
+  min-width: 2.2cqw; height: 2.2cqw; padding: 0 .6cqw;
+  border-radius: 99px; font-size: 1.3cqw; line-height: 2.2cqw;
+  background: linear-gradient(#8fd14f, #5ea52a);
+  box-shadow: 0 .2cqw .5cqw rgba(0,0,0,.4);
+}
+.label {
+  left: 0; right: 0; bottom: -2.6cqw;
+  font-size: 1.35cqw; text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(0,0,0,.8);
+}
+.thumb:is(:hover, :focus-visible) :is(.badge, .label) { opacity: 1; }
+
+/* Touch screens have no hover: show albums slightly fanned all the time */
+@media (hover: none) {
+  .thumb[data-stack="2"] .c0 { transform: rotate(-5deg); }
+  .thumb[data-stack="3"] .c1 { transform: rotate(-4deg); }
+  .thumb[data-stack="3"] .c0 { transform: rotate(-8deg); }
+  .badge { opacity: 1; }
+}
+
 .thumb.empty { cursor: default; }
 .thumb.spacer { visibility: hidden; }
-.thumb.empty:hover { transform: none; box-shadow: 0 .3cqw .9cqw rgba(0,0,0,.45); }
+
+/* Album title at the top of the screen */
+.crumb {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+  padding: .9cqw 2cqw .9cqw 5.6cqw;
+  font-size: 1.6cqw;
+  background: linear-gradient(rgba(0,0,0,.55), transparent);
+  pointer-events: none;
+}
+.crumb[hidden] { display: none; }
 
 /* ---------- Softkeys (replaces the static bar in the image) ---------- */
 .softkeys {
