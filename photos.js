@@ -9,7 +9,7 @@
 */
 window.GALLERY = {
   // What the "Call" button opens (Instagram, email, etc). Leave "" to hide it.
-  contact: "https://instagram.com/yourusername",
+  contact: "https://instagram.com/nyaurachii",
 
   // Text shown in Options → About
   about: "Photos taken on my Nokia N8 — 12MP, Carl Zeiss lens, xenon flash.",
