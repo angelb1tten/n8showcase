@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Nokia N8 Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="flare"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+  <svg class="grass" id="grass" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+  <main>
+    <h1 class="title">
+      <span class="pure">My</span>
+      <span class="logo">NOKIA N8</span>
+      <span class="pure">Gallery</span>
+    </h1>
+
+    <div class="phone" id="phone">
+      <img class="phone-body" src="assets/nokia-n8.png" alt="Nokia N8" draggable="false">
+
+      <div class="screen" id="screen">
+        <!-- Grid pages -->
+        <div class="pages" id="pages">
+          <div class="track" id="track"></div>
+        </div>
+
+        <!-- Photo viewer (inside the phone screen) -->
+        <div class="viewer" id="viewer" hidden>
+          <img id="viewerImg" alt="">
+          <div class="viewer-top">
+            <span id="viewerCaption"></span>
+            <span id="viewerCount"></span>
+          </div>
+          <button class="nav prev" id="prevBtn" aria-label="Previous photo">&#8249;</button>
+          <button class="nav next" id="nextBtn" aria-label="Next photo">&#8250;</button>
+        </div>
+
+        <!-- Options menu -->
+        <ul class="menu" id="menu" hidden></ul>
+
+        <!-- Softkey bar -->
+        <div class="softkeys">
+          <button class="sk" id="skLeft">Options</button>
+          <div class="sk mid" id="skMid"><div class="dots" id="dots"></div></div>
+          <button class="sk" id="skRight">Call</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint">Swipe or use ← → to flip pages · click a photo to open</p>
+  </main>
+
+  <!-- Full-screen lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <img id="lightboxImg" alt="">
+    <p id="lightboxInfo"></p>
+  </div>
+
+  <!-- About dialog -->
+  <div class="about" id="about" hidden>
+    <div class="about-box">
+      <h2>About</h2>
+      <p id="aboutText"></p>
+      <button id="aboutClose">OK</button>
+    </div>
+  </div>
+
+  <script src="photos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

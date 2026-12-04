@@ -1,0 +1,246 @@
+@font-face {
+  font-family: "Nokia Pure Headline";
+  src: url("assets/fonts/NokiaPureHeadline-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "NokiaKokia";
+  src: url("assets/fonts/NokiaKokia.ttf") format("truetype");
+  font-display: swap;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: "Nokia Pure Headline", "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  min-height: 100vh;
+  /* Want a photo background (city, sky…)? Put it at assets/bg.jpg and add this line first:
+       url("assets/bg.jpg") center / cover no-repeat fixed,                            */
+  background:
+    linear-gradient(180deg, #3f74c9 0%, #5f93db 40%, #8db6ea 75%, #c4dcf5 100%) fixed;
+}
+
+/* ---------- Sky decoration ---------- */
+.sky { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.flare {
+  position: absolute; left: -20vw; top: -40vw; width: 90vw; height: 90vw;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.18);
+  box-shadow: 0 0 60px rgba(255,255,255,.12), inset 0 0 40px rgba(255,255,255,.08);
+}
+.cloud {
+  position: absolute; border-radius: 50%;
+  background: #fff; filter: blur(28px); opacity: .9;
+}
+.c1 { width: 32vw; height: 16vw; left: -8vw; bottom: 10vh; }
+.c2 { width: 40vw; height: 14vw; right: -10vw; bottom: 6vh; opacity: .8; }
+.c3 { width: 18vw; height: 7vw; right: 18vw; top: 12vh; opacity: .35; }
+
+.grass {
+  position: fixed; left: 0; bottom: 0; width: 100%; height: 18vh;
+  z-index: 1; pointer-events: none;
+}
+
+/* ---------- Layout ---------- */
+main {
+  position: relative; z-index: 2;
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 4vh 3vw 14vh;
+  gap: 3vh;
+}
+
+.title {
+  font-weight: normal;
+  font-size: clamp(28px, 4.6vw, 58px);
+  display: flex; align-items: baseline; gap: .28em;
+  text-shadow: 0 2px 12px rgba(20,50,110,.35);
+  white-space: nowrap;
+}
+.title .pure { font-family: "Nokia Pure Headline", sans-serif; }
+.title .logo { font-family: "NokiaKokia", "Nokia Pure Headline", sans-serif; letter-spacing: .02em; }
+
+.hint {
+  font-size: 13px; opacity: .9;
+  background: rgba(10,30,60,.35); padding: 6px 14px; border-radius: 99px;
+  backdrop-filter: blur(4px);
+}
+
+/* ---------- Phone ---------- */
+.phone {
+  position: relative;
+  width: min(1100px, 94vw);
+  aspect-ratio: 1167 / 660;
+  container-type: inline-size;
+  filter: drop-shadow(0 30px 40px rgba(10,30,70,.35));
+  user-select: none;
+}
+.phone-body { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Screen area measured from the phone image (1167×660): x 219–946, y 120–534 */
+.screen {
+  position: absolute;
+  left: 18.766%; top: 18.182%;
+  width: 62.297%; height: 62.727%;
+  border-radius: .5cqw;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+/* ---------- Grid pages ---------- */
+.pages {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 14.5%;
+  overflow: hidden;
+}
+.track {
+  display: flex; height: 100%;
+  transition: transform .45s cubic-bezier(.22,.8,.3,1);
+}
+.page {
+  flex: 0 0 100%; height: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, auto);
+  align-content: center;
+  gap: 3.6cqw 3.4cqw;
+  padding: 0 4.6cqw 0 6.6cqw; /* left padding clears the status icons */
+}
+.thumb {
+  position: relative;
+  aspect-ratio: 1;
+  border: .3cqw solid #fff;
+  background: #dcdcdc;
+  box-shadow: 0 .3cqw .9cqw rgba(0,0,0,.45);
+  cursor: pointer; padding: 0; overflow: hidden;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb:hover, .thumb:focus-visible {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 .25cqw #7fd13b, 0 .5cqw 1.4cqw rgba(0,0,0,.5);
+  outline: none;
+}
+.thumb.empty { cursor: default; }
+.thumb.spacer { visibility: hidden; }
+.thumb.empty:hover { transform: none; box-shadow: 0 .3cqw .9cqw rgba(0,0,0,.45); }
+
+/* ---------- Softkeys (replaces the static bar in the image) ---------- */
+.softkeys {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 14.5%;
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  background: linear-gradient(#ecebeb 0%, #d6d4d4 55%, #c4c2c2 100%);
+  border-top: 1px solid #f7f7f7;
+  z-index: 5;
+}
+.sk {
+  font: inherit; font-family: "Nokia Pure Headline", sans-serif;
+  font-size: 1.95cqw; color: #111;
+  background: none; border: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  border-right: 1px solid #a9a7a7;
+  box-shadow: 1px 0 0 #f4f4f4;
+}
+.sk:last-child { border-right: 0; box-shadow: none; }
+.sk:active { background: linear-gradient(#cfe9b4, #9fd36c); }
+button.sk:hover { background: rgba(255,255,255,.35); }
+.sk.mid { cursor: default; font-size: 1.6cqw; color: #333; }
+.sk[data-hidden] { visibility: hidden; }
+
+.dots { display: flex; gap: .55cqw; }
+.dots[hidden] { display: none; }
+.dot {
+  width: 1.55cqw; height: 1.55cqw; border-radius: 50%; padding: 0; cursor: pointer;
+  border: 0;
+  background: radial-gradient(circle at 40% 35%, #b5b5b5, #8c8c8c);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.35);
+}
+.dot.on {
+  background: radial-gradient(circle at 40% 35%, #fff, #e6e6e6);
+  box-shadow: 0 0 0 1px #bbb, 0 1px 2px rgba(0,0,0,.2);
+}
+
+/* ---------- Viewer ---------- */
+.viewer {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 14.5%;
+  background: #000; z-index: 3;
+  display: flex; align-items: center; justify-content: center;
+  animation: zoomIn .25s ease;
+}
+.viewer[hidden] { display: none; }
+.viewer img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.viewer-top {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between; gap: 2cqw;
+  padding: 1cqw 1.6cqw 1cqw 5cqw;
+  font-size: 1.5cqw;
+  background: linear-gradient(rgba(0,0,0,.65), transparent);
+}
+.nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 4.5cqw; height: 8cqw;
+  font-size: 4cqw; line-height: 1; color: #fff;
+  background: rgba(0,0,0,.35); border: 0; cursor: pointer;
+  opacity: 0; transition: opacity .2s;
+}
+.viewer:hover .nav { opacity: 1; }
+.nav.prev { left: 0; border-radius: 0 .8cqw .8cqw 0; }
+.nav.next { right: 0; border-radius: .8cqw 0 0 .8cqw; }
+
+@keyframes zoomIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+
+/* ---------- Options menu ---------- */
+.menu {
+  position: absolute; left: 0; bottom: 14.5%;
+  min-width: 34%;
+  list-style: none; padding: .5cqw 0;
+  background: linear-gradient(#3a3a3a, #1d1d1d);
+  border: 1px solid #555; border-bottom: 0;
+  border-radius: .7cqw .7cqw 0 0;
+  z-index: 6;
+  animation: slideUp .18s ease;
+}
+.menu[hidden] { display: none; }
+.menu li button {
+  width: 100%; text-align: left;
+  font: inherit; font-size: 1.8cqw; color: #fff;
+  background: none; border: 0; cursor: pointer;
+  padding: 1.1cqw 2cqw;
+}
+.menu li button:hover, .menu li button:focus-visible {
+  background: linear-gradient(#8fd14f, #5ea52a); outline: none;
+}
+@keyframes slideUp { from { transform: translateY(20%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- Lightbox & About ---------- */
+.lightbox, .about {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(0,0,0,.92);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 24px;
+}
+.lightbox[hidden], .about[hidden] { display: none; }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 90px); object-fit: contain; cursor: zoom-out; }
+.lightbox p { font-size: 15px; opacity: .85; text-align: center; }
+
+.about { background: rgba(0,0,0,.55); }
+.about-box {
+  width: min(380px, 90vw);
+  background: linear-gradient(#3a3a3a, #1b1b1b);
+  border: 1px solid #555; border-radius: 10px;
+  padding: 22px; text-align: center;
+}
+.about-box h2 { font-weight: normal; margin-bottom: 10px; }
+.about-box p { opacity: .85; line-height: 1.5; margin-bottom: 18px; }
+.about-box button {
+  font: inherit; color: #fff; padding: 8px 34px; border: 0; border-radius: 6px; cursor: pointer;
+  background: linear-gradient(#8fd14f, #5ea52a);
+}
+
+@media (max-width: 640px) {
+  .hint { font-size: 12px; text-align: center; }
+  .phone { width: 98vw; }
+}
