@@ -8,26 +8,22 @@
      (e.g. photos/penang/) and group them as an album — see the example.
 */
 window.GALLERY = {
-  // What the "Call" button opens (Instagram, email, etc). Leave "" to hide it.
-  contact: "https://instagram.com/nyaurachii",
-
-  // Text shown in Options → About
+  contact: "",
   about: "Photos taken on my Nokia N8 — 12MP, Carl Zeiss lens, xenon flash.",
 
   photos: [
     // A single photo:
     // { src: "photos/IMG_0001.jpg", caption: "Sunset at the beach", date: "2010-11-02", place: "Port Dickson" },
+    {
+   title: "Sunset",
+    cover: "photos/260204/2026-02-04-3279.jpg",
+    photos: [
+    { src: "photos/260204/2026-02-04-3279.jpg", caption: "through the creaks", date: "2026-02-04" },
+    { src: "photos/260204/2026-02-04-3280.jpg", caption: "of the door", date: "2026-02-04" },
+    { src: "photos/260204/2026-02-04-3283.jpg", caption: "after the rain", date: "2026-02-04" },
+    { src: "photos/260204/2026-02-04-3284.jpg", caption: "during the sunset", date: "2026-02-04" },
 
-    // An album (folder): shows as a stack and fans out on hover.
-    // "cover" is optional — otherwise the first photo is on top.
-    // {
-    //   title: "Trip to Penang",
-    //   cover: "photos/penang/01.jpg",
-    //   photos: [
-    //     { src: "photos/penang/01.jpg", caption: "Ferry", date: "2010-12-20" },
-    //     { src: "photos/penang/02.jpg", caption: "Char kuey teow" },
-    //     { src: "photos/penang/03.jpg", caption: "Street art" },
-    //   ],
-    // },
+    ],
+    },
   ],
 };
