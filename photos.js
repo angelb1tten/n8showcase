@@ -22,7 +22,17 @@ window.GALLERY = {
     { src: "photos/260204/2026-02-04-3280.jpg", caption: "of the door", date: "2026-02-04" },
     { src: "photos/260204/2026-02-04-3283.jpg", caption: "after the rain", date: "2026-02-04" },
     { src: "photos/260204/2026-02-04-3284.jpg", caption: "during the sunset", date: "2026-02-04" },
+    ],
+    },
 
+    {
+   title: "Sunset",
+    cover: "photos/260204/2026-02-04-3279.jpg",
+    photos: [
+    { src: "photos/260204/2026-02-04-3279.jpg", caption: "through the creaks", date: "2026-02-04" },
+    { src: "photos/260204/2026-02-04-3280.jpg", caption: "of the door", date: "2026-02-04" },
+    { src: "photos/260204/2026-02-04-3283.jpg", caption: "after the rain", date: "2026-02-04" },
+    { src: "photos/260204/2026-02-04-3284.jpg", caption: "during the sunset", date: "2026-02-04" },
     ],
     },
   ],
