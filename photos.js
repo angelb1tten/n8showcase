@@ -32,5 +32,29 @@ window.GALLERY = {
     { src: "photos/250426/2025-04-26-1488.JPEG", caption: "", date: "2025-04-26" },
     ],
     },
+
+      {
+    title: "🫧",
+    cover: "pphotos/250430/2025-04-30-1570.JPEG",
+    photos: [
+    { src: "photos/250430/2025-04-30-1527.JPEG", caption: "", date: "2025-04-30" },
+    { src: "photos/250430/2025-04-30-1570.JPEG", caption: "", date: "2025-04-30" },
+    ],
+    },
+
+    {
+      title: "📸",
+      src: "photos/2025-05-09 12.38.50.JPG", caption: "", date: "2025-05-09",
+    }
+
+    {
+      title: "📸",
+      src: "photos/2025-05-11-1760.JPEG", caption: "", date: "2025-05-11",
+    }
+
+    
+
   ],
+}
+}
 };
