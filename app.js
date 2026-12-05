@@ -10,6 +10,20 @@
 
   const isAlbum = (it) => it && Array.isArray(it.photos);
 
+  // GitHub Pages is case-sensitive (photo.JPG ≠ photo.jpg) while your Mac isn't.
+  // If an image fails to load, retry it with other extension spellings.
+  const EXTS = [".jpg", ".JPG", ".jpeg", ".JPEG", ".png", ".PNG"];
+  function setSrc(img, src) {
+    const base = src.replace(/\.(jpe?g|png)$/i, "");
+    const tries = [src, ...EXTS.map((e) => base + e).filter((s) => s !== src)];
+    let i = 0;
+    img.onerror = () => {
+      if (++i < tries.length) img.src = tries[i];
+      else { img.onerror = null; console.warn("Photo not found:", src); }
+    };
+    img.src = tries[0];
+  }
+
   // Navigation state
   let album = null;        // the album currently open, or null for home
   let homePage = 0;        // page to return to when leaving an album
@@ -44,7 +58,7 @@
       c.className = "card c" + i;
       if (srcs[i]) {
         const img = document.createElement("img");
-        img.src = srcs[i]; img.alt = ""; img.loading = "lazy"; img.draggable = false;
+        setSrc(img, srcs[i]); img.alt = ""; img.loading = "lazy"; img.draggable = false;
         c.appendChild(img);
       }
       b.appendChild(c);
@@ -184,7 +198,7 @@
     if (!photoList.length || i < 0) return;
     current = (i + photoList.length) % photoList.length;
     const ph = photoList[current];
-    viewerImg.src = ph.src;
+    setSrc(viewerImg, ph.src);
     viewerImg.alt = ph.caption || "";
     $("viewerCaption").textContent = ph.caption || "";
     $("viewerCount").textContent = [ph.place, ph.date].filter(Boolean).join(" · ");
@@ -212,7 +226,7 @@
   function openLightbox() {
     if (current < 0) return;
     const ph = photoList[current];
-    $("lightboxImg").src = ph.src;
+    setSrc($("lightboxImg"), ph.src);
     $("lightboxInfo").textContent = [ph.caption, ph.place, ph.date].filter(Boolean).join("  ·  ");
     lightbox.hidden = false;
   }
@@ -220,7 +234,7 @@
 
   const about = $("about");
   function openAbout() {
-    $("aboutText").textContent = cfg.about || "My Nokia N8 photo gallery.";
+    $("aboutText").innerHTML = cfg.about || "My Nokia N8 photo gallery.";
     about.hidden = false; $("aboutClose").focus();
   }
   $("aboutClose").onclick = () => (about.hidden = true);
