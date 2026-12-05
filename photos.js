@@ -18,7 +18,7 @@ window.GALLERY = {
 
     {
    title: "artjog",
-    cover: "photos/250426/2026-04-26-1481.jpeg",
+    cover: "photos/250426/2025-04-26-1481.jpeg",
     photos: [
     { src: "photos/250426/2025-04-26-1427.jpg", caption: "", date: "2025-04-26" },
     { src: "photos/250426/2025-04-26-1434.jpeg", caption: "", date: "2025-04-26" },
