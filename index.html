@@ -16,9 +16,18 @@
     </h1>
 
     <div class="phone" id="phone">
-      <img class="phone-body" src="assets/nokia-n8.png" alt="Nokia N8" draggable="false">
+      <picture>
+        <!-- Upright phone on narrow portrait screens -->
+        <source media="(orientation: portrait) and (max-width: 760px)" srcset="assets/nokia-n8-portrait.png">
+        <img class="phone-body" src="assets/nokia-n8.png" alt="Nokia N8" draggable="false">
+      </picture>
 
       <div class="screen" id="screen">
+        <!-- Signal + antenna icons (drawn here in portrait; baked into the photo in landscape) -->
+        <svg class="status" viewBox="0 0 30 26" aria-hidden="true">
+          <g fill="#fff"><rect x="0" y="0" width="7" height="2.6" rx="1.3"/><rect x="0" y="4.8" width="7" height="2.6" rx="1.3"/><rect x="0" y="9.6" width="7" height="2.6" rx="1.3"/><rect x="0" y="14.4" width="7" height="2.6" rx="1.3"/><rect x="0" y="19.2" width="7" height="2.6" rx="1.3"/></g>
+          <path d="M12 6h14l-5.6 5.6V20h-2.8v-8.4z" fill="#fff"/>
+        </svg>
         <!-- Grid pages -->
         <div class="pages" id="pages">
           <div class="track" id="track"></div>
@@ -48,7 +57,7 @@
       </div>
     </div>
 
-    <p class="hint">Swipe or use ← → to flip pages · click a photo to open</p>
+    <p class="hint"><span class="hint-desk">Swipe or use ← → to flip pages · click a photo to open</span><span class="hint-touch">Swipe to flip pages · tap a photo to open</span></p>
   </main>
 
   <!-- Full-screen lightbox -->
