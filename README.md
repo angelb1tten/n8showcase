@@ -13,24 +13,6 @@ A static photo showcase styled like a Nokia N8 home screen. Plain HTML, CSS and 
 | `assets/` | Phone image and fonts |
 | `photos/` | Put your pictures here |
 
-## Adding photos
-
-1. Copy your images into `photos/`.
-2. Open `photos.js` and add a line for each one:
-
-```js
-{ src: "photos/IMG_0001.jpg", caption: "Sunset", date: "2010-11-02", place: "Port Dickson" },
-```
-
-Each screen shows 8 photos. More photos add more pages, and you flip through them with the dots.
-
-## Putting it on GitHub Pages
-
-1. Create a new repo on GitHub, for example `n8-gallery`.
-2. Upload every file in this folder, keeping the folder structure.
-3. Go to **Settings → Pages**, then set **Source: Deploy from a branch**, **Branch: main / (root)**.
-4. After a minute the site is live at `https://<your-username>.github.io/n8-gallery/`.
-
 ## Controls
 
 - **Click a thumbnail** to open it on the phone screen.

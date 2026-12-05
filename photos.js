@@ -1,5 +1,5 @@
 window.GALLERY = {
-  contact: "",
+  contact: "https://x.com/ange1bitten",
   about: "Photos taken on my Nokia N8 12MP, Carl Zeiss lens, xenon flash.<br> Belongs to ange1bitten on twt",
 
   photos: [
