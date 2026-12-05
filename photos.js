@@ -35,7 +35,7 @@ window.GALLERY = {
 
       {
     title: "🫧",
-    cover: "pphotos/250430/2025-04-30-1570.JPEG",
+    cover: "photos/250430/2025-04-30-1570.JPEG",
     photos: [
     { src: "photos/250430/2025-04-30-1527.JPEG", caption: "", date: "2025-04-30" },
     { src: "photos/250430/2025-04-30-1570.JPEG", caption: "", date: "2025-04-30" },
