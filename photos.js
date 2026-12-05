@@ -52,7 +52,22 @@ window.GALLERY = {
       src: "photos/2025-05-11-1760.JPEG", caption: "", date: "2025-05-11",
     },
 
-
+    {
+   title: "dhobi street",
+    cover: "photos/250718/2025-07-18 18.03.08.JPG",
+    photos: [
+    { src: "photos/250718/2025-07-18 15.40.10.JPG", caption: "", date: "2025-07-18" },
+    { src: "photos/250718/2025-07-18 15.44.31.JPG", caption: "", date: "2025-07-18" },
+    { src: "photos/250718/2025-07-18 15.57.32.JPG", caption: "", date: "2025-07-18" },
+    { src: "photos/250718/2025-07-18 15.58.38.JPG", caption: "", date: "2025-07-18" },
+    { src: "photos/250718/2025-07-18 16.01.08.JPG", caption: "", date: "2025-07-18" },
+    { src: "photos/250718/2025-07-18 16.07.42.JPG", caption: "", date: "2025-07-18" },
+    { src: "photos/250718/2025-07-18 18.03.08.JPG", caption: "", date: "2025-07-18" },
+    { src: "photos/250718/2025-07-18 18.03.54.JPG", caption: "", date: "2025-07-18" },
+    { src: "photos/250718/2025-07-18 18.17.30.JPG", caption: "", date: "2025-07-18" },
+    { src: "photos/250718/2025-07-18 18.32.36.JPG", caption: "", date: "2025-07-18" },
+    ],
+    },
 
   ],
 };
