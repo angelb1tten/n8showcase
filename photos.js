@@ -1,12 +1,3 @@
-/*
-  ✏️  EDIT THIS FILE to add your photos.
-
-  1. Put your pictures inside the /photos folder.
-  2. Add one line per photo below, in the order you want them shown.
-     Only "src" is required — caption, date and place are optional.
-  3. Lots of photos from one day/trip? Put them in a subfolder
-     (e.g. photos/penang/) and group them as an album — see the example.
-*/
 window.GALLERY = {
   contact: "",
   about: "Photos taken on my Nokia N8 12MP, Carl Zeiss lens, xenon flash.<br> Belongs to ange1bitten on twt",
@@ -27,7 +18,7 @@ window.GALLERY = {
 
     {
    title: "artjog",
-    cover: "photos/250426/2026-02-04-1481.jpg",
+    cover: "photos/250426/2026-02-04-1481.jpeg",
     photos: [
     { src: "photos/250426/2025-04-26-1427.jpg", caption: "", date: "2025-04-26" },
     { src: "photos/250426/2025-04-26-1434.jpeg", caption: "", date: "2025-04-26" },
