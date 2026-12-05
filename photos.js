@@ -9,7 +9,7 @@
 */
 window.GALLERY = {
   contact: "",
-  about: "Photos taken on my Nokia N8 — 12MP, Carl Zeiss lens, xenon flash.",
+  about: "Photos taken on my Nokia N8 12MP, Carl Zeiss lens, xenon flash.<br> Belongs to ange1bitten on twt",
 
   photos: [
     // A single photo:
@@ -26,13 +26,19 @@ window.GALLERY = {
     },
 
     {
-   title: "Sunset",
-    cover: "photos/260204/2026-02-04-3279.jpg",
+   title: "artjog",
+    cover: "photos/260204/2026-02-04-1481.jpg",
     photos: [
-    { src: "photos/260204/2026-02-04-3279.jpg", caption: "through the creaks", date: "2026-02-04" },
-    { src: "photos/260204/2026-02-04-3280.jpg", caption: "of the door", date: "2026-02-04" },
-    { src: "photos/260204/2026-02-04-3283.jpg", caption: "after the rain", date: "2026-02-04" },
-    { src: "photos/260204/2026-02-04-3284.jpg", caption: "during the sunset", date: "2026-02-04" },
+    { src: "photos/260204/2025-04-26-1427.jpg", caption: "", date: "2025-04-26" },
+    { src: "photos/260204/2025-04-26-1434.jpg", caption: "", date: "2026-02-04" },
+    { src: "photos/260204/2025-04-26-1449.jpg", caption: "", date: "2026-02-04" },
+    { src: "photos/260204/2025-04-26-1450.jpg", caption: "", date: "2026-02-04" },
+    { src: "photos/260204/2025-04-26-1458.jpg", caption: "", date: "2025-04-26" },
+    { src: "photos/260204/2025-04-26-1466.jpg", caption: "", date: "2026-02-04" },
+    { src: "photos/260204/2025-04-26-1478.jpg", caption: "", date: "2026-02-04" },
+    { src: "photos/260204/2025-04-26-1481.jpg", caption: "", date: "2026-02-04" },
+    { src: "photos/260204/2025-04-26-1482.jpg", caption: "", date: "2026-02-04" },
+    { src: "photos/260204/2025-04-26-1488.jpg", caption: "", date: "2026-02-04" },
     ],
     },
   ],
