@@ -1,3 +1,9 @@
+@property --u {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 @font-face {
   font-family: "Nokia Pure Headline";
   src: url("assets/fonts/NokiaPureHeadline-Regular.ttf") format("truetype");
@@ -62,7 +68,6 @@ main {
   width: min(1100px, 94vw);
   aspect-ratio: 1167 / 660;
   container-type: inline-size;
-  --u: 1cqw;     /* 1% of the landscape phone's width */
   --sk: 14.5%;   /* softkey bar height, as % of the screen */
   filter: drop-shadow(0 30px 40px rgba(10,30,70,.35));
   user-select: none;
@@ -71,6 +76,7 @@ main {
 
 /* Screen area measured from the phone image (1167×660): x 219–946, y 120–534 */
 .screen {
+  --u: 1cqw;     /* 1% of the landscape phone's width; everything inside is sized in --u */
   position: absolute;
   left: 18.766%; top: 18.182%;
   width: 62.297%; height: 62.727%;
@@ -304,30 +310,31 @@ button.sk:hover { background: rgba(255,255,255,.35); }
 }
 
 /* ---------- Portrait phone (narrow screens held upright) ---------- */
-.status { display: none; }
+.status {
+  display: none; position: absolute; z-index: 4;
+  left: calc(.8 * var(--u)); top: calc(.8 * var(--u)); width: calc(2.66 * var(--u));
+  pointer-events: none;
+}
 
 @media (orientation: portrait) and (max-width: 760px) {
-  main { justify-content: flex-start; padding: 3svh 4vw 2svh; gap: 2svh; min-height: 100svh; }
+  main { justify-content: flex-start; padding: 14px 0 12px; gap: 10px; min-height: 100svh; }
   .title { font-size: clamp(20px, 6.4vw, 34px); }
 
   .phone {
     aspect-ratio: 660 / 1167;
-    width: min(86vw, 43svh);
-    /* the upright phone is 660/1167 as wide, so scale the inner units up to match */
-    --u: calc(1cqw * 1167 / 660);
+    /* as big as fits between the title and the hint */
+    width: min(100vw, calc((100svh - 118px) * 660 / 1167));
     --sk: 8.3%;
   }
   /* Screen measured from the rotated photo (660×1167): x 126–540, y 219–946 */
   .screen {
+    /* the upright phone is 660/1167 as wide, so scale the inner units up to match */
+    --u: calc(1cqw * 1167 / 660);
     left: 19.091%; top: 18.766%;
     width: 62.727%; height: 62.297%;
     background: url("assets/wallpaper.jpg") center / cover;
   }
-  .status {
-    display: block; position: absolute; z-index: 4;
-    left: 2.2%; top: 1.2%; width: 7.5%;
-    pointer-events: none;
-  }
+  .status { display: block; }
   .page {
     grid-template-columns: repeat(2, 36%);
     grid-template-rows: repeat(4, auto);
@@ -339,4 +346,41 @@ button.sk:hover { background: rgba(255,255,255,.35); }
   .crumb { padding-left: 13%; }
   .viewer-top { padding-left: 13%; }
   .menu { min-width: 60%; }
+}
+
+/* ---------- Full screen mode (Options → Full screen mode) ---------- */
+body.fs { overflow: hidden; }
+body.fs main { padding: 0; gap: 0; min-height: 0; height: 100dvh; }
+body.fs .title, body.fs .hint, body.fs .phone-body { display: none; }
+body.fs .phone {
+  width: 100vw; height: 100dvh; aspect-ratio: auto;
+  container-type: size;
+  filter: none;
+}
+body.fs .screen {
+  inset: 0; left: 0; top: 0; width: 100%; height: 100%;
+  border-radius: 0;
+  background: url("assets/wallpaper.jpg") center / cover;
+  /* keep the same proportions the real screen had (727×414), fitted to this display */
+  --u: min(1.605cqw, 2.82cqh);
+}
+body.fs .status { display: block; }
+body.fs .pages { container-type: size; }
+body.fs .page {
+  /* tiles shrink to fit the height as well as the width */
+  grid-template-columns: repeat(4, min(17cqw, 34cqh));
+  justify-content: center;
+}
+body.fs .softkeys { padding-bottom: env(safe-area-inset-bottom); }
+
+@media (orientation: portrait) {
+  body.fs .screen { --u: min(2.82cqw, 1.605cqh); --sk: 8.3%; }
+  body.fs .page {
+    grid-template-columns: repeat(2, min(36cqw, 19cqh));
+    grid-template-rows: repeat(4, auto);
+    justify-content: space-evenly;
+    align-content: space-evenly;
+    gap: 0;
+    padding: calc(3 * var(--u)) 4% calc(1 * var(--u)) calc(3.6 * var(--u));
+  }
 }

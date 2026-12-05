@@ -173,7 +173,8 @@
   /* ---------- Options menu ---------- */
   function openMenu() {
     const list = [];
-    if (current >= 0) list.push(["Full screen", openLightbox]);
+    if (current >= 0) list.push(["View full size", openLightbox]);
+    list.push([document.body.classList.contains("fs") ? "Exit full screen" : "Full screen mode", toggleFs]);
     if (photoList.length) list.push([slideshow ? "Stop slideshow" : "Slideshow", toggleSlideshow]);
     if (album) list.push(["Back to home", () => { closeViewer(); closeAlbum(); }]);
     list.push(["About", openAbout]);
@@ -220,6 +221,28 @@
     slideshow = setInterval(() => openViewer(current + 1), 3000);
   }
   function stopSlideshow() { clearInterval(slideshow); slideshow = null; }
+
+  /* ---------- Full screen mode: the Nokia screen fills the whole display ---------- */
+  function setFs(on) {
+    document.body.classList.toggle("fs", on);
+    try { localStorage.setItem("n8-fs", on ? "1" : ""); } catch (e) {}
+    // Real browser full screen where supported (not on iPhone Safari — the CSS mode still works there)
+    const el = document.documentElement;
+    try {
+      if (on && el.requestFullscreen && !document.fullscreenElement) el.requestFullscreen().catch(() => {});
+      if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    } catch (e) {}
+  }
+  function toggleFs() { setFs(!document.body.classList.contains("fs")); }
+  // Leaving browser full screen with Esc also leaves the mode
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && document.body.classList.contains("fs")) setFs(false);
+  });
+  // Remember the choice, and allow linking straight to it with ?full
+  try {
+    if (localStorage.getItem("n8-fs") === "1" || new URLSearchParams(location.search).has("full"))
+      document.body.classList.add("fs");
+  } catch (e) {}
 
   /* ---------- Lightbox / About ---------- */
   const lightbox = $("lightbox");
