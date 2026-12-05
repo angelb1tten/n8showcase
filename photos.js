@@ -3,8 +3,6 @@ window.GALLERY = {
   about: "Photos taken on my Nokia N8 12MP, Carl Zeiss lens, xenon flash.<br> Belongs to ange1bitten on twt",
 
   photos: [
-    // A single photo:
-    // { src: "photos/IMG_0001.jpg", caption: "Sunset at the beach", date: "2010-11-02", place: "Port Dickson" },
     {
    title: "Sunset",
     cover: "photos/260204/2026-02-04-3279.jpg",
@@ -66,6 +64,25 @@ window.GALLERY = {
     { src: "photos/250718/2025-07-18 18.03.54.JPG", caption: "", date: "2025-07-18" },
     { src: "photos/250718/2025-07-18 18.17.30.JPG", caption: "", date: "2025-07-18" },
     { src: "photos/250718/2025-07-18 18.32.36.JPG", caption: "", date: "2025-07-18" },
+    ],
+    },
+
+      {
+   title: "tochaku",
+    cover: "photos/250803/2025-08-03-2094.JPG",
+    photos: [
+    { src: "photos/250803/2025-08-03-2093.JPG", caption: "", date: "2025-08-03" },
+    { src: "photos/250803/2025-08-03-2094.JPG", caption: "", date: "2025-08-03" },
+    { src: "photos/250803/2025-08-03-2097.JPG", caption: "", date: "2025-08-03" },
+    ],
+    },
+
+      {
+   title: "ikea",
+    cover: "photos/250806/2025-08-06-2119.JPG",
+    photos: [
+    { src: "photos/250806/2025-08-06-2100.JPG", caption: "", date: "2025-08-06" },
+    { src: "photos/250806/2025-08-06-2119.JPG", caption: "", date: "2025-08-06" },
     ],
     },
 
