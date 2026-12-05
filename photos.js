@@ -45,16 +45,14 @@ window.GALLERY = {
     {
       title: "📸",
       src: "photos/2025-05-09 12.38.50.JPG", caption: "", date: "2025-05-09",
-    }
+    },
 
     {
       title: "📸",
       src: "photos/2025-05-11-1760.JPEG", caption: "", date: "2025-05-11",
-    }
+    },
 
-    
+
 
   ],
-}
-}
 };
